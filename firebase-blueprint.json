@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences and emergency contacts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "autoSosEnabled": { "type": "boolean" },
+        "contacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "phone": { "type": "string" },
+              "type": { "type": "string", "enum": ["whatsapp", "sms"] }
+            },
+            "required": ["id", "name", "phone", "type"]
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "RumorVerification": {
+      "title": "Rumor Verification",
+      "description": "Stores AI-verified news and rumors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "content": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "analysis": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "content", "isVerified", "analysis", "timestamp"]
+    },
+    "DisasterReport": {
+      "title": "Disaster Report",
+      "description": "Official summaries generated for authorities.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "summary": { "type": "string" },
+        "riskLevel": { "type": "string" },
+        "priority": { "type": "string", "enum": ["High", "Medium", "Low"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "summary", "riskLevel", "priority", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile and emergency contacts."
+    },
+    "/users/{userId}/rumors/{rumorId}": {
+      "schema": "RumorVerification",
+      "description": "User's verified rumors."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": "DisasterReport",
+      "description": "User's generated reports."
+    }
+  }
+}

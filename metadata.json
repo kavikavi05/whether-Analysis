@@ -1,0 +1,5 @@
+{
+  "name": "FloodGuard Intelligence",
+  "description": "AI-powered disaster management platform featuring real-time flood/heat risk analysis, interactive mapping, and automated SOS dispatch.",
+  "requestFramePermissions": ["geolocation"]
+}
